@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: AWS Ticket Triage Agent backend
+
+Resources:
+  TicketTriageFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: aws-ticket-triage-agent
+      Runtime: python3.12
+      Handler: app.lambda_handler
+      CodeUri: .
+      MemorySize: 256
+      Timeout: 15
+      Architectures:
+        - x86_64
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - '*'
+          AllowHeaders:
+            - '*'
+          AllowMethods:
+            - POST
+            - OPTIONS
+
+Outputs:
+  FunctionUrl:
+    Description: Public URL for the Lambda Function URL
+    Value: !GetAtt TicketTriageFunctionUrl.FunctionUrl
+

@@ -1,0 +1,17 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - echo "Static frontend build not required"
+    build:
+      commands:
+        - mkdir -p dist
+        - cp index.html dist/index.html
+        - cp styles.css dist/styles.css
+        - cp app.js dist/app.js
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+

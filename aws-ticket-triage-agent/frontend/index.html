@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Triage Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="tag">AWS Agentic AI Project</p>
+          <h1>Ticket Triage Agent</h1>
+          <p class="intro-copy">
+            A serverless support workflow agent that classifies customer issues, recommends ownership, drafts the reply, and outputs an ops checklist.
+          </p>
+        </div>
+        <div class="metric-card">
+          <span>Outputs</span>
+          <strong>Severity</strong>
+          <strong>Owner</strong>
+          <strong>SLA</strong>
+          <strong>Reply Draft</strong>
+        </div>
+      </section>
+
+      <section class="layout">
+        <form id="ticket-form" class="card">
+          <label>
+            Customer
+            <input id="customer" type="text" placeholder="Acme Corp" />
+          </label>
+          <label>
+            Issue
+            <textarea id="issue" rows="5" placeholder="Our webhook integration started returning 500 errors after the last deploy."></textarea>
+          </label>
+          <label>
+            Business impact
+            <textarea id="impact" rows="3" placeholder="Payments are delayed and the ops team is blocked."></textarea>
+          </label>
+          <button type="submit">Analyze Ticket</button>
+        </form>
+
+        <section class="card">
+          <div class="head">
+            <h2>Decision Panel</h2>
+            <span id="status">Idle</span>
+          </div>
+          <div id="result" class="result empty">
+            Submit a support issue to see the agent workflow.
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

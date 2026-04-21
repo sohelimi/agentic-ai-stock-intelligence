@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">GCP Agentic AI Project</p>
+          <h1>Research Studio</h1>
+          <p class="lede">
+            A planning-and-synthesis agent that converts messy technical or business questions into an execution-ready brief.
+          </p>
+        </div>
+        <div class="hero-card">
+          <span>Stages</span>
+          <strong>Intake</strong>
+          <strong>Planning</strong>
+          <strong>Retrieval</strong>
+          <strong>Synthesis</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <form id="research-form" class="panel form-panel">
+          <label>
+            Problem statement
+            <textarea id="problem" rows="6" placeholder="Example: We need a low-cost agentic AI assistant to triage customer requests and summarize action items."></textarea>
+          </label>
+          <label>
+            Context
+            <textarea id="context" rows="4" placeholder="Team size, current stack, customer profile, constraints..."></textarea>
+          </label>
+          <label>
+            Desired outcome
+            <input id="outcome" type="text" placeholder="Pilot in 2 weeks with measurable ROI" />
+          </label>
+          <label>
+            Industry
+            <input id="industry" type="text" placeholder="Healthcare, telecom, fintech, SaaS..." />
+          </label>
+          <button type="submit">Run Agent</button>
+        </form>
+
+        <section class="panel output-panel">
+          <div class="panel-header">
+            <h2>Agent Output</h2>
+            <span id="status">Idle</span>
+          </div>
+          <div id="result" class="result empty">
+            Submit a prompt to generate a research brief.
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

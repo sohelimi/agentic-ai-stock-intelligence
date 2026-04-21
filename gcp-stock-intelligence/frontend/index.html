@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">GCP-First Agentic AI Project</p>
+          <h1>Stock Intelligence</h1>
+          <p class="lede">
+            A multi-agent market analysis platform with specialized technical, sentiment, macro-risk, and portfolio agents.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <span>Architecture</span>
+          <strong>A2A orchestration</strong>
+          <strong>MCP tool contracts</strong>
+          <strong>Cloud Run + Firebase</strong>
+        </div>
+      </section>
+
+      <form id="analyze-form" class="panel top-form-panel">
+        <div class="control-grid">
+          <label>
+            Stock symbol
+            <input id="symbol" type="text" list="ticker-options" placeholder="Search ticker, e.g. NVDA" />
+            <datalist id="ticker-options">
+              <option value="AAPL"></option>
+              <option value="ABBV"></option>
+              <option value="ABNB"></option>
+              <option value="ADBE"></option>
+              <option value="AMD"></option>
+              <option value="AMGN"></option>
+              <option value="AMZN"></option>
+              <option value="ARM"></option>
+              <option value="ASML"></option>
+              <option value="BA"></option>
+              <option value="BAC"></option>
+              <option value="BABA"></option>
+              <option value="BRK.B"></option>
+              <option value="C"></option>
+              <option value="CAT"></option>
+              <option value="COIN"></option>
+              <option value="COST"></option>
+              <option value="CRM"></option>
+              <option value="CRWD"></option>
+              <option value="CSCO"></option>
+              <option value="DIS"></option>
+              <option value="GE"></option>
+              <option value="GS"></option>
+              <option value="HD"></option>
+              <option value="IBM"></option>
+              <option value="INTC"></option>
+              <option value="JPM"></option>
+              <option value="KO"></option>
+              <option value="LLY"></option>
+              <option value="MA"></option>
+              <option value="MCD"></option>
+              <option value="MRK"></option>
+              <option value="MU"></option>
+              <option value="NFLX"></option>
+              <option value="NKE"></option>
+              <option value="NOW"></option>
+              <option value="ORCL"></option>
+              <option value="PANW"></option>
+              <option value="PFE"></option>
+              <option value="PLTR"></option>
+              <option value="PYPL"></option>
+              <option value="QCOM"></option>
+              <option value="QQQ"></option>
+              <option value="RDDT"></option>
+              <option value="RDW"></option>
+              <option value="RIOT"></option>
+              <option value="ROKU"></option>
+              <option value="ROKU"></option>
+              <option value="SHOP"></option>
+              <option value="SMCI"></option>
+              <option value="SNOW"></option>
+              <option value="SOFI"></option>
+              <option value="SPY"></option>
+              <option value="SQ"></option>
+              <option value="T"></option>
+              <option value="TGT"></option>
+              <option value="UBER"></option>
+              <option value="UNH"></option>
+              <option value="AVGO"></option>
+              <option value="GOOGL"></option>
+              <option value="META"></option>
+              <option value="MSFT"></option>
+              <option value="NVDA"></option>
+              <option value="TSLA"></option>
+              <option value="V"></option>
+              <option value="VZ"></option>
+              <option value="WFC"></option>
+              <option value="WMT"></option>
+              <option value="XOM"></option>
+            </datalist>
+          </label>
+          <label>
+            Time horizon
+            <select id="horizon">
+              <option value="swing">Swing</option>
+              <option value="position">Position</option>
+              <option value="long-term">Long-term</option>
+            </select>
+          </label>
+          <label>
+            Portfolio objective
+            <select id="objective">
+              <option value="balanced growth">Balanced growth</option>
+              <option value="growth">Growth</option>
+              <option value="capital preservation">Capital preservation</option>
+              <option value="income">Income</option>
+              <option value="high conviction">High conviction</option>
+            </select>
+          </label>
+          <label class="control-notes">
+            Notes
+            <textarea id="notes" rows="3" placeholder="Earnings next week, watching AI demand, concerned about volatility..."></textarea>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit">Run Agent Team</button>
+          <a id="report-link" class="report-link disabled" href="#" download="stock-intelligence-report.txt" aria-disabled="true">Download report</a>
+        </div>
+      </form>
+
+      <section class="workspace">
+        <section class="panel console-panel">
+          <div class="head">
+            <h2>Decision Console</h2>
+            <span id="status">Idle</span>
+          </div>
+          <div class="metrics-strip">
+            <article class="metric-pill">
+              <span>Final stance</span>
+              <strong id="metric-stance">Waiting</strong>
+            </article>
+            <article class="metric-pill">
+              <span>Confidence</span>
+              <strong id="metric-confidence">--</strong>
+            </article>
+            <article class="metric-pill">
+              <span>Risk posture</span>
+              <strong id="metric-risk">--</strong>
+            </article>
+          </div>
+          <div class="analysis-grid">
+            <div id="result" class="result empty">
+              Submit a symbol to generate a multi-agent market intelligence report.
+            </div>
+            <aside class="visual-panel">
+              <div class="chart-card">
+                <h3>Trend View</h3>
+                <div id="trend-chart" class="trend-chart empty">
+                  Run the agent team to render the selected ticker trend.
+                </div>
+              </div>
+              <div class="chart-card">
+                <h3>Signal Snapshot</h3>
+                <div id="chart" class="chart empty">
+                  Run the agent team to render specialist scores.
+                </div>
+              </div>
+              <div id="insight-cards" class="insight-cards empty">
+                Run the agent team to render ticker-specific insights.
+              </div>
+              <div class="chart-card">
+                <h3>News Watch</h3>
+                <div id="news-watch" class="news-watch empty">
+                  Run the agent team to render the current narrative drivers.
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel kpi-panel">
+        <div class="diagram-shell">
+          <div class="kpi-heading">
+            <p class="eyebrow">Agent Diagram</p>
+            <h2>How The Agent Team Reaches A Decision</h2>
+            <p class="lede small">
+              The workflow moves from deterministic signal generation into supervisor synthesis, then ends with risk-aware decision support and report generation.
+            </p>
+          </div>
+          <div class="diagram-grid">
+            <article class="diagram-card">
+              <span>1. Inputs</span>
+              <strong>Ticker + Horizon + Objective</strong>
+              <p>User selections and notes seed the analysis context.</p>
+            </article>
+            <article class="diagram-card">
+              <span>2. Specialist Agents</span>
+              <strong>Technical • Sentiment • Macro</strong>
+              <p>Each agent scores a different dimension of conviction.</p>
+            </article>
+            <article class="diagram-card">
+              <span>3. Strategy Layer</span>
+              <strong>Portfolio Strategy Agent</strong>
+              <p>Signals are translated into position stance and execution discipline.</p>
+            </article>
+            <article class="diagram-card">
+              <span>4. Supervisor</span>
+              <strong>Final Decision + Guardrails</strong>
+              <p>Supervisor synthesis resolves conflicts and produces the final summary.</p>
+            </article>
+          </div>
+        </div>
+        <div class="kpi-heading">
+          <p class="eyebrow">Decision Support KPIs</p>
+          <h2>How To Read The Output</h2>
+          <p class="lede small">
+            These metrics are designed for explainable decision support. They summarize how the agent team scores conviction, risk, and execution discipline.
+          </p>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <h3>Confidence Score</h3>
+            <p>
+              The supervisor agent combines technical, sentiment, macro, and portfolio signals into a final confidence value from 0 to 100.
+            </p>
+          </article>
+          <article class="kpi-card">
+            <h3>Signal Scores</h3>
+            <p>
+              Each specialist agent produces its own score so you can see where conviction is strong and where the recommendation is being weakened.
+            </p>
+          </article>
+          <article class="kpi-card">
+            <h3>Risk Guardrails</h3>
+            <p>
+              Position sizing, human review, and risk disclosure are always shown so the system stays grounded in controlled execution rather than blind prediction.
+            </p>
+          </article>
+          <article class="kpi-card">
+            <h3>A2A Workflow Trace</h3>
+            <p>
+              The workflow section shows how agents hand off work. That makes the orchestration transparent and easier to explain in interviews and demos.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
