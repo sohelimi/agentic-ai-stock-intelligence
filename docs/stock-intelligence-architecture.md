@@ -6,7 +6,7 @@ This project should be presented as:
 
 `A multi-agent stock intelligence platform with explainable decision support, not a guaranteed prediction engine.`
 
-That framing is stronger technically and safer in interviews.
+That framing is stronger technically and safer in research settings.
 
 ## Agents
 
@@ -42,9 +42,8 @@ These are modeled explicitly as MCP-compatible tool contracts in the API.
 - Firebase Hosting for frontend
 - Cloud Logging and Monitoring for tracing and production support
 
-## Interview message
+## Research message
 
 The strongest description is:
 
 `I designed a GCP-first multi-agent market intelligence system using explicit A2A orchestration, MCP tool contracts, explainable scoring, human-in-the-loop controls, and a production path to Google ADK and Vertex AI.`
-

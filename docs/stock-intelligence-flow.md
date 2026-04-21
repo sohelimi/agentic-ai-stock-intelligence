@@ -1,6 +1,6 @@
 # Stock Intelligence Flow
 
-This project demonstrates a GCP-first Agentic AI architecture for stock decision support. It is designed as an interview artifact for A2A orchestration, MCP-style integration, cloud deployment, and explainable UI output.
+This project demonstrates a GCP-first Agentic AI architecture for stock decision support. It is designed as a research artifact for A2A orchestration, MCP-style integration, cloud deployment, and explainable UI output.
 
 ```mermaid
 flowchart TD

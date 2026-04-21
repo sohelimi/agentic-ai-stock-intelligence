@@ -10,7 +10,7 @@
 - an explicit A2A handoff trace
 - an MCP tool catalog for enterprise integrations
 
-## Interview value
+## Research value
 
 This project demonstrates:
 

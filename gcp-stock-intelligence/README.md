@@ -1,6 +1,6 @@
 # GCP Stock Intelligence
 
-`GCP Stock Intelligence` is a GCP-first multi-agent market analysis platform designed for interview demos.
+`GCP Stock Intelligence` is a GCP-first multi-agent market analysis platform designed for research demos.
 
 It is intentionally framed as a **stock intelligence and signal synthesis tool**, not a guaranteed prediction engine.
 
@@ -25,7 +25,7 @@ The system returns:
 - explicit A2A handoff trace
 - MCP tool catalog
 
-## Why this is a strong interview project
+## Why this is a strong research project
 
 It maps closely to the job:
 

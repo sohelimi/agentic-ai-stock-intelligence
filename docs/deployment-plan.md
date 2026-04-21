@@ -10,7 +10,7 @@
 Why this stack:
 
 - Firebase Hosting gives cheap static hosting, CDN, SSL, and custom domain support.
-- Cloud Run is simple, scalable to zero, and easy to demo in interviews.
+- Cloud Run is simple, scalable to zero, and easy to demo in research reviews.
 
 ## Project 2: AWS Ticket Triage Agent
 
@@ -40,4 +40,3 @@ Why this stack:
 - Keep traffic low during demos.
 - Use demo mode unless you explicitly add a paid LLM key.
 - Add billing alerts on both clouds before enabling public access.
-

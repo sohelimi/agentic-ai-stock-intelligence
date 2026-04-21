@@ -1,6 +1,6 @@
-# Agentic AI Interview Projects
+# Agentic AI Research Projects
 
-This repository contains two low-cost, open-source, interview-ready agentic AI projects:
+This repository contains low-cost, open-source, research-ready agentic AI projects:
 
 1. `gcp-research-studio`
    A multi-step research and solution-design agent deployed on GCP.
@@ -18,7 +18,7 @@ Both projects are designed to:
 
 ## Why these two projects
 
-They give you two distinct interview stories:
+They give you three distinct research narratives:
 
 - a planning and research agent with retrieval and solution synthesis
 - an operations workflow agent that classifies, routes, and drafts responses

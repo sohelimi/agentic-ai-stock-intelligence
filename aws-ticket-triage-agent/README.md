@@ -9,7 +9,7 @@
 - generates an action checklist for the operations team
 - shows explicit A2A handoffs and MCP-style tool usage
 
-## Interview value
+## Research value
 
 This project demonstrates:
 

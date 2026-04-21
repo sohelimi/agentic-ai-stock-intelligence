@@ -25,7 +25,7 @@ Both apps expose an explicit MCP tool catalog in their responses, including:
 - purpose
 - input/output contract
 
-This is enough to discuss MCP architecture credibly in an interview, even in demo mode.
+This is enough to discuss MCP architecture credibly in a research review, even in demo mode.
 
 ### Software development in Python
 
@@ -68,9 +68,8 @@ Current repo models reliability concerns but does not yet include:
 
 These are straightforward phase-2 improvements.
 
-## Interview positioning
+## Research positioning
 
 The right claim is:
 
 "I built two end-to-end agentic AI systems with explicit A2A orchestration, MCP-style tool contracts, graphical interfaces, cloud deployment targets, and enterprise integration patterns. They run in low-cost demo mode now and are structured so real LLM and MCP backends can be attached cleanly."
-
