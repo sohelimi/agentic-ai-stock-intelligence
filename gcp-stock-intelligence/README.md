@@ -1,84 +1,261 @@
 # GCP Stock Intelligence
 
-`GCP Stock Intelligence` is a GCP-first multi-agent market analysis platform designed for research demos.
+`GCP Stock Intelligence` is a GCP-first Agentic AI research platform for market signal synthesis. It uses a team of specialized agents to analyze a stock symbol, reconcile conflicting signals, and produce an explainable decision-support report.
 
-It is intentionally framed as a **stock intelligence and signal synthesis tool**, not a guaranteed prediction engine.
+Live app:
 
-## What it does
+[https://markets.deltatechus.com](https://markets.deltatechus.com)
 
-It takes a stock symbol, time horizon, and portfolio objective, then coordinates multiple specialized agents:
+This is not a guaranteed stock prediction engine. It is a research system that demonstrates multi-agent orchestration, MCP-style integration, RAG-ready architecture, cloud deployment, and explainable UI design.
 
-- `technical-analysis-agent`
-- `sentiment-analysis-agent`
-- `macro-risk-agent`
-- `portfolio-strategy-agent`
-- `supervisor-agent`
+## What The App Does
 
-The system returns:
+The user selects:
 
-- technical signal summary
-- news and sentiment view
-- macro and volatility risk view
-- combined trade stance
+- stock symbol
+- time horizon
+- portfolio objective
+- optional notes or catalysts
+
+The backend then runs a multi-agent workflow and returns:
+
+- final stance
 - confidence score
-- risk controls
-- explicit A2A handoff trace
+- risk posture
+- trend chart
+- ticker-specific news-watch narratives
+- signal cards from each specialist agent
+- risk guardrails
+- A2A workflow trace
 - MCP tool catalog
+- downloadable research report
 
-## Why this is a strong research project
+## Agent Functionality
 
-It maps closely to the job:
+### `technical-analysis-agent`
 
-- A2A orchestration with specialized agents
-- MCP-style tool integration
-- Python backend
-- customer-facing graphical interface
-- GCP-first deployment model
-- scalable path to Vertex AI and Google ADK
+Purpose:
 
-## Google-aligned architecture
+- evaluate trend strength
+- evaluate momentum
+- provide the price-action component of the signal
+- generate a trend-series view for the selected ticker
 
-- Frontend: Firebase Hosting
-- Backend: FastAPI on Cloud Run
-- Model-ready path: Vertex AI Gemini or Google ADK integration
-- Data-ready path: BigQuery, Cloud Scheduler, Cloud Storage
-- Observability-ready path: Cloud Logging and Cloud Monitoring
+Behavior:
 
-## Agentic AI flow
+- `swing` horizon weights momentum more heavily
+- `position` horizon balances trend and momentum
+- `long-term` horizon weights durable trend more heavily
+
+Why deterministic:
+
+Technical scoring is intentionally code-driven so price calculations remain auditable and do not depend on LLM hallucination.
+
+### `sentiment-analysis-agent`
+
+Purpose:
+
+- evaluate narrative tone
+- interpret headline themes
+- account for user notes such as earnings, product launches, or volatility concerns
+- produce ticker-specific news-watch items
+
+Current implementation:
+
+- uses deterministic ticker-specific news themes
+- applies horizon-based sentiment timing adjustments
+- exposes an MCP-compatible tool path for `news.search_company`
+
+Future implementation:
+
+- connect real news APIs
+- summarize headline clusters with Gemini
+- use RAG over earnings transcripts and analyst notes
+
+### `macro-risk-agent`
+
+Purpose:
+
+- evaluate volatility
+- evaluate macro/regime fit
+- measure downside asymmetry
+- provide risk pressure against the stock-specific thesis
+
+Behavior:
+
+- short horizons penalize volatility more heavily
+- long-term horizons weight macro regime more heavily
+- capital-preservation workflows become stricter about risk
+
+### `portfolio-strategy-agent`
+
+Purpose:
+
+- combine technical, sentiment, and macro outputs
+- apply the user's portfolio objective
+- recommend action posture and sizing discipline
+
+Objective-aware behavior:
+
+- `growth`: higher technical and sentiment weighting
+- `balanced growth`: balanced multi-factor weighting
+- `capital preservation`: heavier macro and volatility protection
+- `income`: stability-oriented scoring
+- `high conviction`: higher risk tolerance, but still requires guardrails
+
+### `supervisor-agent`
+
+Purpose:
+
+- reconcile specialist agent outputs
+- resolve conflicts between signals
+- produce final stance, confidence, risk posture, and suggested action
+- optionally use Gemini for reasoning synthesis
+
+Fallback:
+
+- if Gemini is unavailable or quota-limited, deterministic output still returns a complete report
+
+## A2A Interaction Flow
 
 ```mermaid
 flowchart LR
-    user["User<br/>Ticker + Horizon + Objective"] --> ui["Firebase Hosting<br/>Stock Intelligence UI"]
-    ui --> api["Cloud Run<br/>FastAPI Orchestrator"]
+    input["User Input<br/>symbol, horizon, objective, notes"] --> api["FastAPI Orchestrator<br/>Cloud Run"]
 
-    api --> technical["Technical Analysis Agent<br/>trend + momentum"]
-    api --> sentiment["Sentiment Analysis Agent<br/>news + narrative tone"]
-    api --> macro["Macro Risk Agent<br/>regime + volatility"]
+    api --> technical["technical-analysis-agent"]
+    api --> sentiment["sentiment-analysis-agent"]
+    api --> macro["macro-risk-agent"]
 
-    technical --> strategy["Portfolio Strategy Agent<br/>objective-aware sizing"]
+    technical --> strategy["portfolio-strategy-agent"]
     sentiment --> strategy
     macro --> strategy
 
-    strategy --> supervisor["Supervisor Agent<br/>final stance + confidence"]
-    supervisor --> report["Decision Console<br/>KPIs + trend chart + news watch"]
+    strategy --> supervisor["supervisor-agent"]
+    supervisor --> ui["Decision Console<br/>KPIs, trend, news, report"]
 
-    technical -. MCP .-> marketTool["marketdata.get_price_bars"]
-    sentiment -. MCP .-> newsTool["news.search_company"]
-    macro -. MCP .-> macroTool["macro.get_regime_snapshot"]
-    strategy -. MCP .-> riskTool["portfolio.run_risk_checks"]
-
-    supervisor -. optional .-> gemini["Gemini API<br/>reasoning synthesis"]
+    technical -. handoff .-> supervisor
+    sentiment -. handoff .-> supervisor
+    macro -. handoff .-> supervisor
 ```
 
-The important design point is that the agents do not all do the same work. Technical analysis stays deterministic, sentiment focuses on news and catalyst interpretation, macro-risk changes with horizon, and portfolio strategy changes with the user's objective.
+The important point is separation of responsibility. Each agent owns a specific research domain, then hands structured output to downstream agents. The UI exposes the handoff trace so the system is explainable.
 
-## Local run
+## MCP Tool Contracts
 
-## Environment
+The app models MCP-compatible tool boundaries. The current implementation uses deterministic demo data, but the interfaces are structured so real MCP servers can be connected later.
 
-Copy `.env.example` to `.env` inside [gcp-stock-intelligence](/Users/sohel/Documents/Python/AgenticAIClaude/gcp-stock-intelligence) and set the values you need.
+| Tool | Agent | Purpose |
+| --- | --- | --- |
+| `marketdata.get_price_bars` | technical-analysis-agent | Fetch OHLCV bars for indicators |
+| `news.search_company` | sentiment-analysis-agent | Fetch recent headlines and analyst tone |
+| `macro.get_regime_snapshot` | macro-risk-agent | Fetch volatility, rates, sector regime |
+| `portfolio.run_risk_checks` | portfolio-strategy-agent | Evaluate sizing and exposure constraints |
 
-### Demo mode
+Example MCP upgrade path:
+
+```text
+Agent -> MCP Client -> MCP Server -> External System
+```
+
+External systems could include market data APIs, news providers, BigQuery datasets, CRM systems, or internal research databases.
+
+## RAG Design
+
+The stock app is RAG-ready. The current version does not require a paid vector database, but the architecture leaves a clean path for retrieval-augmented research.
+
+Potential RAG sources:
+
+- 10-K and 10-Q filings
+- earnings call transcripts
+- investor presentations
+- analyst notes
+- internal research memos
+- news archives
+
+RAG pipeline:
+
+1. Ingest documents into Cloud Storage.
+2. Chunk by ticker, section, fiscal period, and topic.
+3. Generate embeddings with Vertex AI embeddings or another embedding provider.
+4. Store vectors in a vector database, BigQuery vector search, or managed retrieval layer.
+5. Let agents retrieve evidence before synthesis.
+6. Return cited evidence in the final report.
+
+Recommended libraries:
+
+- LangChain for loaders, splitters, and retriever wrappers
+- LlamaIndex for document indexing and citation-heavy retrieval
+- BigQuery for structured financial factors and historical feature tables
+- Gemini for final synthesis over retrieved evidence
+
+## Tech Stack
+
+### Frontend
+
+- HTML
+- CSS
+- vanilla JavaScript
+- Firebase Hosting
+- custom domain support
+- responsive dashboard UI
+- client-side report download
+
+### Backend
+
+- Python
+- FastAPI
+- Pydantic models
+- Cloud Run
+- Dockerfile deployment
+- CORS configuration
+- environment-based runtime mode
+
+### AI Layer
+
+- deterministic specialist agents
+- optional Gemini synthesis
+- MCP-style tool catalog
+- A2A handoff trace
+- future path to Google ADK
+
+### Google Cloud
+
+- Cloud Run for backend API
+- Firebase Hosting for frontend
+- Gemini Developer API for model calls
+- Cloud Logging and Monitoring as production path
+- BigQuery as future analytics and retrieval path
+- Cloud Scheduler as future refresh path
+
+## API Response Shape
+
+The `/api/analyze` endpoint returns structured JSON including:
+
+- `symbol`
+- `company_name`
+- `sector`
+- `market_style`
+- `final_stance`
+- `confidence`
+- `risk_level`
+- `best_horizon`
+- `ticker_thesis`
+- `suggested_action`
+- `signal_cards`
+- `trend_series`
+- `recent_news`
+- `guardrails`
+- `steps`
+- `agent_network`
+- `mcp_tools`
+
+This response shape is intentionally UI-friendly and research-friendly.
+
+## Local Setup
+
+### Environment
+
+Copy `.env.example` to `.env` inside this folder.
 
 ```env
 APP_MODE=demo
@@ -88,7 +265,7 @@ ALLOWED_ORIGINS=http://127.0.0.1:5500,http://localhost:5500,https://markets.delt
 PORT=8080
 ```
 
-### Gemini-ready mode
+For Gemini mode:
 
 ```env
 APP_MODE=gemini
@@ -108,18 +285,54 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8090
 ```
 
-If `APP_MODE=gemini` but `GEMINI_API_KEY` is empty, the app safely falls back to deterministic demo behavior.
-
 ### Frontend
 
-Open `frontend/index.html` in a browser. For local development, `frontend/config.js` already points to `http://127.0.0.1:8090`.
+```bash
+cd gcp-stock-intelligence/frontend
+python3 -m http.server 5500
+```
 
-For production, update `frontend/config.js` to the deployed Cloud Run URL. A sample is included in `frontend/config.production.js.example`.
+Open:
 
-## Suggested subdomain
-
-`markets.deltatechus.com`
+[http://127.0.0.1:5500](http://127.0.0.1:5500)
 
 ## Deployment
 
-See [backend/cloudrun-deploy.md](/Users/sohel/Documents/Python/AgenticAIClaude/gcp-stock-intelligence/backend/cloudrun-deploy.md).
+Backend:
+
+- Cloud Run
+- container source: `gcp-stock-intelligence/backend`
+- public API endpoint
+- environment variables provided through deployment config
+
+Frontend:
+
+- Firebase Hosting
+- public directory: `gcp-stock-intelligence/frontend`
+- custom domain: `markets.deltatechus.com`
+
+## Research Value
+
+This project is valuable because it shows the full shape of a real agentic application:
+
+- specialist agents instead of one generic prompt
+- explicit A2A handoffs
+- MCP-style integration boundaries
+- deterministic and LLM-backed paths
+- cloud-native deployment
+- graphical interface
+- downloadable output
+- explainable scoring and guardrails
+- clear upgrade path to RAG and real enterprise data sources
+
+## Future Roadmap
+
+- Connect a real market data API.
+- Connect a real news API.
+- Implement actual MCP servers for market data and news.
+- Add LangChain or LlamaIndex RAG over filings and transcripts.
+- Add peer comparison.
+- Add watchlists and saved reports.
+- Add Firestore persistence.
+- Add auth.
+- Add backtesting for similar signal combinations.
